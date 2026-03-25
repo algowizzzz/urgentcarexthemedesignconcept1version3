@@ -7,6 +7,7 @@ import { ArrowLeft, Search } from 'lucide-react';
 interface ChronicConditionsProps {
   onContinue: (conditions: string[]) => void;
   onSkip: () => void;
+  onSkipAll: () => void;
   onBack: () => void;
   initialData?: string[];
 }
@@ -26,7 +27,7 @@ const COMMON_CONDITIONS = [
   'Cancer (current/history)',
 ];
 
-export default function ChronicConditions({ onContinue, onSkip, onBack, initialData }: ChronicConditionsProps) {
+export default function ChronicConditions({ onContinue, onSkip, onSkipAll, onBack, initialData }: ChronicConditionsProps) {
   const [selectedConditions, setSelectedConditions] = useState<string[]>(
     initialData || ['Hypertension', 'Type 2 Diabetes']
   );
@@ -61,9 +62,14 @@ export default function ChronicConditions({ onContinue, onSkip, onBack, initialD
     <div className="flex flex-col h-full bg-white">
       {/* Header with Progress */}
       <div className="bg-gradient-to-r from-[#8B1A2B] to-[#D72638] px-4 py-4">
-        <button onClick={onBack} className="p-2 mb-4">
-          <ArrowLeft className="w-6 h-6 text-white" />
-        </button>
+        <div className="flex items-center justify-between mb-4">
+          <button onClick={onBack} className="p-2">
+            <ArrowLeft className="w-6 h-6 text-white" />
+          </button>
+          <button onClick={onSkipAll} className="text-sm font-medium text-white/90 hover:text-white px-3 py-1">
+            Skip All
+          </button>
+        </div>
         <div className="px-2">
           <p className="text-sm font-medium text-white/80 mb-2">
             Step 1 of 9
@@ -153,7 +159,7 @@ export default function ChronicConditions({ onContinue, onSkip, onBack, initialD
             variant="outline"
             className="flex-1 h-[52px] border-[#D72638]/20 text-[#1F2937] rounded-xl text-base font-medium hover:bg-[#FEF2F2]"
           >
-            Skip all / Complete Later
+            Skip This Step
           </Button>
           <Button
             onClick={handleContinue}

@@ -561,57 +561,64 @@ export default function App() {
         />
       )}
       {currentScreen === 'chronic-conditions' && (
-        <ChronicConditions 
+        <ChronicConditions
           onContinue={(conditions) => navigate('past-surgeries', { conditions })}
           onSkip={() => navigate('past-surgeries')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('medical-history-intro')}
           initialData={userData.conditions}
         />
       )}
       {currentScreen === 'past-surgeries' && (
-        <PastSurgeries 
+        <PastSurgeries
           onContinue={(surgeries) => navigate('family-history', { surgeries })}
           onSkip={() => navigate('family-history')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('chronic-conditions')}
           initialData={userData.surgeries}
         />
       )}
       {currentScreen === 'family-history' && (
-        <FamilyHistory 
+        <FamilyHistory
           onContinue={(familyHistory) => navigate('allergies', { familyHistory })}
           onSkip={() => navigate('allergies')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('past-surgeries')}
           initialData={userData.familyHistory}
         />
       )}
       {currentScreen === 'allergies' && (
-        <Allergies 
+        <Allergies
           onContinue={(allergies) => navigate('current-medications', { allergies })}
           onSkip={() => navigate('current-medications')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('family-history')}
           initialData={userData.allergies}
         />
       )}
       {currentScreen === 'current-medications' && (
-        <CurrentMedications 
+        <CurrentMedications
           onContinue={(medications) => navigate('social-history', { medications })}
           onSkip={() => navigate('social-history')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('allergies')}
           initialData={userData.medications}
         />
       )}
       {currentScreen === 'social-history' && (
-        <SocialHistory 
+        <SocialHistory
           onContinue={(socialHistory) => navigate('lifestyle', { socialHistory })}
           onSkip={() => navigate('lifestyle')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('current-medications')}
           initialData={userData.socialHistory}
         />
       )}
       {currentScreen === 'lifestyle' && (
-        <Lifestyle 
+        <Lifestyle
           onContinue={(lifestyle) => navigate('insurance-intro', { lifestyle })}
           onSkip={() => navigate('insurance-intro')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('social-history')}
           initialData={userData.lifestyle}
         />
@@ -638,9 +645,10 @@ export default function App() {
         />
       )}
       {currentScreen === 'insurance-card-photo' && (
-        <InsuranceCardPhoto 
+        <InsuranceCardPhoto
           onContinue={(photos) => navigate('location-setup', { insurancePhotos: photos })}
           onSkip={() => navigate('location-setup')}
+          onSkipAll={() => navigate('dashboard')}
           onBack={() => navigate('insurance-member-details')}
           initialData={userData.insurancePhotos}
         />
@@ -761,72 +769,81 @@ export default function App() {
       )}
       
       {currentScreen === 'ros-intro' && (
-        <ROSIntro 
+        <ROSIntro
           onStart={() => navigate('ros-general')}
           onSkip={() => navigate('appointment-confirmation')}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('appointment-time-selection')}
         />
       )}
       
       {currentScreen === 'ros-general' && (
-        <ROSGeneral 
+        <ROSGeneral
           onContinue={(responses) => navigate('ros-head-neck', { rosGeneral: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-intro')}
           initialData={userData.rosGeneral}
         />
       )}
       
       {currentScreen === 'ros-head-neck' && (
-        <ROSHeadNeck 
+        <ROSHeadNeck
           onContinue={(responses) => navigate('ros-eyes', { rosHeadNeck: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-general')}
           initialData={userData.rosHeadNeck}
         />
       )}
       
       {currentScreen === 'ros-eyes' && (
-        <ROSEyes 
+        <ROSEyes
           onContinue={(responses) => navigate('ros-ears-nose-throat', { rosEyes: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-head-neck')}
           initialData={userData.rosEyes}
         />
       )}
       
       {currentScreen === 'ros-ears-nose-throat' && (
-        <ROSEarsNoseThroat 
+        <ROSEarsNoseThroat
           onContinue={(responses) => navigate('ros-cardiovascular', { rosEarsNoseThroat: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-eyes')}
           initialData={userData.rosEarsNoseThroat}
         />
       )}
       
       {currentScreen === 'ros-cardiovascular' && (
-        <ROSCardiovascular 
+        <ROSCardiovascular
           onContinue={(responses) => navigate('ros-respiratory', { rosCardiovascular: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-ears-nose-throat')}
           initialData={userData.rosCardiovascular}
         />
       )}
       
       {currentScreen === 'ros-respiratory' && (
-        <ROSRespiratory 
+        <ROSRespiratory
           onContinue={(responses) => navigate('ros-gastrointestinal', { rosRespiratory: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-cardiovascular')}
           initialData={userData.rosRespiratory}
         />
       )}
       
       {currentScreen === 'ros-gastrointestinal' && (
-        <ROSGastrointestinal 
+        <ROSGastrointestinal
           onContinue={(responses) => navigate('ros-musculoskeletal', { rosGastrointestinal: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-respiratory')}
           initialData={userData.rosGastrointestinal}
         />
       )}
       
       {currentScreen === 'ros-musculoskeletal' && (
-        <ROSMusculoskeletal 
+        <ROSMusculoskeletal
           onContinue={(responses) => navigate('ros-complete', { rosMusculoskeletal: responses })}
+          onSkipAll={() => navigate('ros-complete')}
           onBack={() => navigate('ros-gastrointestinal')}
           initialData={userData.rosMusculoskeletal}
         />
@@ -1098,9 +1115,10 @@ export default function App() {
       )}
       
       {currentScreen === 'security-privacy' && (
-        <SecurityPrivacy 
+        <SecurityPrivacy
           onNavigate={(section) => navigate(section)}
           onBack={() => navigate('settings')}
+          onDeleteAccount={() => navigate('signup-email')}
         />
       )}
       

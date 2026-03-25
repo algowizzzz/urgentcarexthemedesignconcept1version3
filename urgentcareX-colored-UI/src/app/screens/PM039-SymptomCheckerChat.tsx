@@ -24,7 +24,7 @@ interface SymptomCheckerChatProps {
 const MOCK_CONVERSATION: Message[] = [
   {
     id: '1',
-    text: "Hi — I can ask a few brief questions to better understand your concerns. Based on your responses, we can suggest care options that may be appropriate.\n\nThis tool is for informational purposes only and does not provide medical advice.",
+    text: "Hi — I can ask a few brief questions to better understand your concerns. Based on your responses, we can suggest care options that may be appropriate.",
     sender: 'ai' as const,
     timestamp: new Date()
   },
@@ -43,6 +43,7 @@ export default function SymptomCheckerChat({ onComplete, onBack }: SymptomChecke
   const [conversationStep, setConversationStep] = useState(0);
   const [symptoms, setSymptoms] = useState<string[]>([]);
   const [isRecording, setIsRecording] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
@@ -51,7 +52,7 @@ export default function SymptomCheckerChat({ onComplete, onBack }: SymptomChecke
 
   useEffect(() => {
     scrollToBottom();
-  }, [messages]);
+  }, [messages, isTyping]);
 
   const handleSendMessage = (text: string) => {
     if (!text.trim()) return;
@@ -67,9 +68,11 @@ export default function SymptomCheckerChat({ onComplete, onBack }: SymptomChecke
     setMessages(prev => [...prev, userMessage]);
     setSymptoms(prev => [...prev, text]);
     setInputText('');
+    setIsTyping(true);
 
     // Simulate AI response based on conversation step
     setTimeout(() => {
+      setIsTyping(false);
       let aiResponse: Message;
 
       if (conversationStep === 0) {
@@ -155,7 +158,7 @@ export default function SymptomCheckerChat({ onComplete, onBack }: SymptomChecke
           <ArrowLeft className="w-5 h-5 text-white" />
         </button>
         <div className="flex items-center gap-2.5 flex-1">
-          <div className="w-9 h-9 bg-[#1A1A1A] rounded-full flex items-center justify-center shadow-sm">
+          <div className="w-9 h-9 bg-[#D72638] rounded-full flex items-center justify-center shadow-sm">
             <img src={logo} alt="UrgentCareX" className="w-7 h-7" />
           </div>
           <div>
@@ -207,7 +210,7 @@ export default function SymptomCheckerChat({ onComplete, onBack }: SymptomChecke
                 {/* Emergency Micro Disclaimer - show above options on last AI message */}
                 {message.options && message.sender === 'ai' && message.id === messages[messages.length - 1].id && (
                   <div className="mt-3 mb-2 p-3 bg-[#FEF2F2] border border-[#EF4444]/20 rounded-xl">
-                    <p className="text-[11px] font-semibold text-[#EF4444] mb-1">If you are experiencing a medical emergency, including:</p>
+                    <p className="text-[11px] font-semibold text-[#EF4444] mb-1">If you believe you may be experiencing a medical emergency — such as:</p>
                     <ul className="text-[11px] text-[#1F2937] space-y-0.5 ml-2 mb-1">
                       <li>• Chest pain or difficulty breathing</li>
                       <li>• Severe bleeding or head injury</li>
@@ -242,6 +245,27 @@ export default function SymptomCheckerChat({ onComplete, onBack }: SymptomChecke
               </div>
             </div>
           ))}
+          {/* Typing Indicator */}
+          {isTyping && (
+            <div className="flex justify-start">
+              <div className="max-w-[80%]">
+                <div className="flex items-center gap-2 mb-1.5">
+                  <div className="w-7 h-7 bg-[#D72638] rounded-full flex items-center justify-center shadow-sm">
+                    <img src={logo} alt="UrgentCareX" className="w-4 h-4" />
+                  </div>
+                  <span className="text-[11px] text-[#9CA3AF] font-medium">UrgentCareX</span>
+                </div>
+                <div className="rounded-2xl px-5 py-3.5 bg-white rounded-tl-md border border-[#D72638]/20" style={{ boxShadow: '0 1px 2px rgba(0,0,0,0.04)' }}>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-2 h-2 bg-[#D72638] rounded-full animate-bounce" style={{ animationDelay: '0ms', animationDuration: '0.6s' }}></div>
+                    <div className="w-2 h-2 bg-[#D72638] rounded-full animate-bounce" style={{ animationDelay: '150ms', animationDuration: '0.6s' }}></div>
+                    <div className="w-2 h-2 bg-[#D72638] rounded-full animate-bounce" style={{ animationDelay: '300ms', animationDuration: '0.6s' }}></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
           <div ref={messagesEndRef} />
         </div>
       </div>

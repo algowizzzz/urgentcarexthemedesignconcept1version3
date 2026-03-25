@@ -182,7 +182,6 @@ export default function AppointmentDetails({
                 <ClipboardList className="w-5 h-5" />
                 Complete Pre-Visit Questionnaire
               </Button>
-              <p className="text-[10px] text-[#9CA3AF] text-center mt-1.5">(option to skip — skip all / skip per page)</p>
             </>
           )}
 

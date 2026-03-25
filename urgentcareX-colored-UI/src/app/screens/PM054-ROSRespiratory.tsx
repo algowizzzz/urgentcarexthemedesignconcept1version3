@@ -8,6 +8,7 @@ interface ROSRespiratoryProps {
   onContinue: (responses: Record<string, boolean>) => void;
   onBack: () => void;
   initialData?: Record<string, boolean>;
+  onSkipAll: () => void;
 }
 
 const SYMPTOMS = [
@@ -22,7 +23,7 @@ const SYMPTOMS = [
   'None of the above'
 ];
 
-export default function ROSRespiratory({ onContinue, onBack, initialData }: ROSRespiratoryProps) {
+export default function ROSRespiratory({ onContinue, onBack, initialData, onSkipAll }: ROSRespiratoryProps) {
   const [selectedSymptoms, setSelectedSymptoms] = useState<Record<string, boolean>>(initialData || {});
 
   const handleToggle = (symptom: string) => {
@@ -44,9 +45,12 @@ export default function ROSRespiratory({ onContinue, onBack, initialData }: ROSR
   return (
     <div className="flex flex-col h-full bg-white">
       {/* Header */}
-      <div className="flex items-center p-4">
+      <div className="flex items-center justify-between p-4">
         <button onClick={onBack} className="p-2">
           <ArrowLeft className="w-6 h-6 text-[#1F2937]" />
+        </button>
+        <button onClick={onSkipAll} className="text-sm font-medium text-[#D72638] hover:text-[#B91C2E] px-3 py-1">
+          Skip All
         </button>
       </div>
 

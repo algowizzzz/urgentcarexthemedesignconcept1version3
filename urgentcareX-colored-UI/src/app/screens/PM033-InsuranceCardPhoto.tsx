@@ -5,11 +5,12 @@ import { ArrowLeft, Camera, Upload, X } from 'lucide-react';
 interface InsuranceCardPhotoProps {
   onContinue: (photos: { front?: string; back?: string }) => void;
   onSkip: () => void;
+  onSkipAll: () => void;
   onBack: () => void;
   initialData?: { front?: string; back?: string };
 }
 
-export default function InsuranceCardPhoto({ onContinue, onSkip, onBack, initialData }: InsuranceCardPhotoProps) {
+export default function InsuranceCardPhoto({ onContinue, onSkip, onSkipAll, onBack, initialData }: InsuranceCardPhotoProps) {
   const [frontPhoto, setFrontPhoto] = useState<string | undefined>(initialData?.front);
   const [backPhoto, setBackPhoto] = useState<string | undefined>(initialData?.back);
 
@@ -106,9 +107,14 @@ export default function InsuranceCardPhoto({ onContinue, onSkip, onBack, initial
     <div className="flex flex-col h-full bg-white">
       {/* Header */}
       <div className="bg-gradient-to-r from-[#8B1A2B] to-[#D72638] px-4 py-4">
-        <button onClick={onBack} className="p-2">
-          <ArrowLeft className="w-6 h-6 text-white" />
-        </button>
+        <div className="flex items-center justify-between mb-4">
+          <button onClick={onBack} className="p-2">
+            <ArrowLeft className="w-6 h-6 text-white" />
+          </button>
+          <button onClick={onSkipAll} className="text-sm font-medium text-white/90 hover:text-white px-3 py-1">
+            Skip All
+          </button>
+        </div>
       </div>
 
       {/* Content */}
@@ -168,7 +174,7 @@ export default function InsuranceCardPhoto({ onContinue, onSkip, onBack, initial
             variant="outline"
             className="flex-1 h-[52px] border-[#D72638]/20 text-[#1F2937] rounded-xl text-base font-medium hover:bg-[#FEF2F2]"
           >
-            Skip all / Complete Later
+            Skip This Step
           </Button>
           <Button
             onClick={handleContinue}

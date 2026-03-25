@@ -10,11 +10,6 @@ export default function OnboardingComplete({ onStartFindingCare }: OnboardingCom
       {/* Content */}
       <div className="flex-1 overflow-y-auto pb-24">
         <div className="px-8 pt-16 flex flex-col items-center justify-center">
-          {/* Success Icon */}
-          <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mb-6">
-            <span className="text-5xl text-white">🎉</span>
-          </div>
-
           {/* Headline */}
           <h1 className="text-[28px] font-bold text-white text-center mb-3">
             You're All Set!

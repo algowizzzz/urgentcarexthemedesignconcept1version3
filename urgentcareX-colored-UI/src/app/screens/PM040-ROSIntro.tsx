@@ -6,9 +6,10 @@ interface ROSIntroProps {
   onStart: () => void;
   onSkip: () => void;
   onBack: () => void;
+  onSkipAll: () => void;
 }
 
-export default function ROSIntro({ onStart, onSkip, onBack }: ROSIntroProps) {
+export default function ROSIntro({ onStart, onSkip, onBack, onSkipAll }: ROSIntroProps) {
   return (
     <div className="flex flex-col h-full bg-white">
       {/* Header */}
@@ -59,7 +60,7 @@ export default function ROSIntro({ onStart, onSkip, onBack }: ROSIntroProps) {
             variant="outline"
             className="flex-1 h-[52px] border-[#D72638]/20 text-[#1F2937] rounded-xl text-base font-medium hover:bg-[#FEF2F2]"
           >
-            Skip all / Complete Later
+            Complete Later
           </Button>
           <Button
             onClick={onStart}

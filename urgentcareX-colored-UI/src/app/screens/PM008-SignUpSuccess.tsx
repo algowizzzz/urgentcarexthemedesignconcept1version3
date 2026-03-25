@@ -49,7 +49,7 @@ export default function SignUpSuccess({ onSetupProfile, onSkip }: SignUpSuccessP
         variant="outline"
         className="w-full max-w-[326px] h-[52px] bg-transparent border-white text-white rounded-xl text-base font-medium hover:bg-white/10"
       >
-        Skip all / Complete Later
+        Complete Later
       </Button>
     </div>
   );

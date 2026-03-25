@@ -188,7 +188,7 @@ export default function AppFeedback({ onSubmit, onSkip, onBack }: AppFeedbackPro
             onClick={onSkip}
             className="w-full text-sm text-[#6B7280] hover:text-[#1F2937] transition-colors"
           >
-            Skip all / Complete Later
+            Complete Later
           </button>
         </div>
       </div>

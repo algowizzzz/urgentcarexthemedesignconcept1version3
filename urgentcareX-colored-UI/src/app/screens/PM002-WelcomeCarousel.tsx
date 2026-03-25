@@ -248,7 +248,7 @@ export default function WelcomeCarousel({ onComplete, onSkip }: WelcomeCarouselP
           onClick={onSkip}
           className="text-base font-medium text-[#D72638]"
         >
-          Skip all / Complete Later
+          Complete Later
         </button>
       </div>
 
